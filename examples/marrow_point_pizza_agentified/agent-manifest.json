@@ -1,21 +1,21 @@
 {
-  "brand": "Little Oven Pizza Assistant",
+  "brand": "Project Zephyr CAD & Prototyping Assistant",
   "networks": [
     {
-      "name": "little_oven_pizza",
-      "front_man": "little_oven_assistant",
-      "hocon": "./little_oven_pizza.network.json",
-      "description": "Ask about our pizzas, allergens, address and opening hours, fill your cart and place a demo order.",
+      "name": "project_zephyr",
+      "front_man": "zephyr_engineering_assistant",
+      "hocon": "./project_zephyr.network.json",
+      "description": "Inspect 3D CAD parameters, calculate prototype fabrication budgets, switch UI languages (English, Hindi, Odia), and export engineering reports.",
       "tags": [
-        "agentified-website"
+        "agentified-website",
+        "cad-engineering",
+        "multilingual"
       ],
       "sample_queries": [
-        "Which pizzas are vegan or gluten-free, and what allergens do they have?",
-        "Add two Margherita pizzas and one Roasted Veg to my cart.",
-        "Order one Pepperoni for pickup as soon as possible. My name is Sam Lee.",
-        "Is there somewhere to stay nearby?",
-        "Can we go out on a boat trip while we're in Marrow Point?",
-        "Can I book a table for Saturday or use a discount code?"
+        "Calculate the estimated prototype cost for an aluminum component at 250 cubic centimeters.",
+        "Switch the interface language to Odia and summarize the current 3D CAD preview parameters.",
+        "Generate a structured prototype budget breakdown for export.",
+        "What materials and fabrication options are supported in Project Zephyr?"
       ]
     }
   ],
@@ -24,36 +24,33 @@
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
-  "allowed_peers": [
-    "http://127.0.0.1:8080",
-    "http://localhost:8081"
-  ],
+  "allowed_peers": [],
   "peer_policy": {
-    "mode": "closed",
+    "mode": "open",
     "deny_origins": [],
-    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees, plus page-local actions."
+    "note": "Allows partner agentic websites to discover and query Project Zephyr's public engineering capabilities, plus page-local CAD and cost actions."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
-    "network": "little_oven_pizza",
-    "front_man": "little_oven_assistant",
+    "network": "project_zephyr",
+    "front_man": "zephyr_engineering_assistant",
     "available": false,
-    "reason": "This is a static bundle; a public MCP facade requires an application host."
+    "reason": "This is a static bundle hosted on GitHub Pages; a public MCP facade requires an application host."
   },
   "theme": {
-    "primary": "#a63220"
+    "primary": "#0f62fe"
   },
   "linking": {
     "protocol": "nsdeploy-link/v1",
     "exports": [
       {
-        "network": "little_oven_pizza",
-        "front_man": "little_oven_assistant",
+        "network": "project_zephyr",
+        "front_man": "zephyr_engineering_assistant",
         "aliases": [
-          "little_oven_pizza",
-          "little_oven_assistant"
+          "project_zephyr",
+          "zephyr_engineering_assistant"
         ],
-        "url": "little_oven_pizza"
+        "url": "project_zephyr"
       }
     ],
     "imports": [],
@@ -74,11 +71,11 @@
     "module": "./site-actions.js",
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
-      "get_restaurant_state",
-      "add_to_cart",
-      "set_cart_quantities",
-      "place_demo_order",
-      "place_order"
+      "get_cad_state",
+      "estimate_prototype_cost",
+      "set_ui_language",
+      "export_engineering_report"
     ]
   }
 }
+
